@@ -1,0 +1,443 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #0f0f23, #1a1a2e);
+  color: white;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+  border-radius: 30px;
+  margin-bottom: 60px;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 0 0 20px 0;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: #a0a0c0;
+  margin: 0;
+}
+
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section {
+  margin-bottom: 80px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 30px;
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sectionHeader {
+  margin-bottom: 30px;
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  margin: 0 0 10px 0;
+  color: #667eea;
+}
+
+.sectionDescription {
+  font-size: 1.1rem;
+  color: #a0a0c0;
+  margin: 0;
+}
+
+.demoContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.demo {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.codeContainer {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.codeToggle {
+  width: 100%;
+  padding: 20px;
+  background: rgba(102, 126, 234, 0.2);
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.codeToggle:hover {
+  background: rgba(102, 126, 234, 0.3);
+}
+
+.code {
+  margin: 0;
+  padding: 30px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  color: #a0f0c0;
+  font-family: 'Courier New', monospace;
+}
+
+.demoText {
+  position: absolute;
+  bottom: 20px;
+  font-size: 0.9rem;
+  color: #a0a0c0;
+  opacity: 0.7;
+}
+
+/* Blob Demo */
+.blobContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blob {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: morph 8s ease-in-out infinite;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.blob:hover {
+  border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+  transform: scale(1.1) rotate(10deg);
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+  50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+  75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+}
+
+/* Wave Demo */
+.waveContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.waveContent {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  transition: height 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.wave::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 200%;
+  height: 40px;
+  background: inherit;
+  border-radius: 50%;
+  animation: wave 3s ease-in-out infinite;
+}
+
+.waveActive .wave {
+  height: 100%;
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-25%) translateY(-10px); }
+}
+
+.waveText {
+  position: relative;
+  z-index: 1;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Gooey Demo */
+.gooeyContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.gooeyMenu {
+  display: flex;
+  gap: 20px;
+  filter: url(#gooey);
+}
+
+.gooeyItem {
+  width: 60px;
+  height: 60px;
+  background: #667eea;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.gooeyItem:hover {
+  transform: scale(1.3);
+}
+
+/* Elastic Demo */
+.elasticContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elasticCard {
+  width: 200px;
+  height: 120px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform-origin: center;
+}
+
+.elasticCard:hover {
+  transform: scale(1.1) perspective(500px) rotateY(10deg);
+  box-shadow: 0 20px 60px rgba(102, 126, 234, 0.6);
+}
+
+/* Button Demo */
+.buttonContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.liquidButton {
+  padding: 20px 40px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.liquidButton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+}
+
+.liquidButtonClicked {
+  animation: liquidMorph 1.2s ease;
+}
+
+@keyframes liquidMorph {
+  0% { border-radius: 50px; transform: scale(1); }
+  25% { border-radius: 50% 20% 50% 20%; transform: scale(0.9, 1.1); }
+  50% { border-radius: 20% 50% 20% 50%; transform: scale(1.2, 0.8); }
+  75% { border-radius: 50% 50% 20% 20%; transform: scale(0.95, 1.05); }
+  100% { border-radius: 50px; transform: scale(1); }
+}
+
+/* Slide Demo */
+.slideContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.slidePanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slidePanelActive {
+  clip-path: circle(150% at 50% 50%);
+}
+
+.slideContent {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.slideButton {
+  position: relative;
+  z-index: 1;
+  padding: 15px 30px;
+  background: rgba(102, 126, 234, 0.8);
+  border: 2px solid #667eea;
+  border-radius: 30px;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.slideButton:hover {
+  background: #667eea;
+  transform: scale(1.05);
+}
+
+/* Droplet Demo */
+.dropletContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.droplet {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #667eea, #764ba2);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: splash 1s ease-out forwards;
+}
+
+@keyframes splash {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(2);
+    border-radius: 50% 50% 30% 30%;
+  }
+  100% {
+    transform: scale(4) translateY(20px);
+    opacity: 0;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  }
+}
+
+/* Magnetic Demo */
+.magneticContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.magneticElement {
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .demoContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .section {
+    padding: 30px 20px;
+  }
+}
